@@ -9,6 +9,7 @@ return {
 					"vimdoc",
 					"javascript",
 					"typescript",
+					"tsx",
 					"c",
 					"cpp",
 					"asm",
@@ -28,7 +29,7 @@ return {
 				auto_install = true,
 
 				indent = {
-					enable = true,
+					enable = false,
 				},
 
 				highlight = {

@@ -1,5 +1,4 @@
 vim.g.mapleader = " "
-
 local keymap = vim.keymap
 
 local opts = { buffer = bufnr }
@@ -25,7 +24,7 @@ keymap.set("n", "N", "Nzzzv")
 keymap.set("x", "<leader>p", "\"_dP")
 
 -- Select All
-vim.keymap.set('n', '<C-a>', 'ggVG')
+keymap.set('n', '<C-a>', 'ggVG')
 
 -- Clipboard yanks
 keymap.set({ "n", "v" }, "<leader>y", "\"+y")
@@ -59,3 +58,34 @@ keymap.set("n", "<leader>s",
 -- Make file executable
 keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
 
+-- Rename word
+vim.keymap.set("x", "<leader>r", function()
+  -- yank visual selection
+  vim.cmd('normal! "vy')
+  -- open :s with the yanked word, whole-word bounded
+  vim.cmd(':%s/\\<' .. vim.fn.getreg("v") .. '\\>/')
+end, { desc = "Substitute visual selection" })
+
+-- Increment next number in line
+keymap.set("n", "<C-i>", function()
+  local line = vim.api.nvim_get_current_line()
+  local col = vim.fn.col('.') - 1
+  local s, e, num = line:find("%d+", col + 1)
+  if s then
+    local new_num = tostring(tonumber(num) + 1)
+    local new_line = line:sub(1, s - 1) .. new_num .. line:sub(e + 1)
+    vim.api.nvim_set_current_line(new_line)
+  end
+end, { desc = "Increment next number in line" })
+
+-- Decrement next number in line
+keymap.set("n", "<C-S-d>", function()
+  local line = vim.api.nvim_get_current_line()
+  local col = vim.fn.col('.') - 1
+  local s, e, num = line:find("%d+", col + 1)
+  if s then
+    local new_num = tostring(tonumber(num) - 1)
+    local new_line = line:sub(1, s - 1) .. new_num .. line:sub(e + 1)
+    vim.api.nvim_set_current_line(new_line)
+  end
+end, { desc = "Decrement next number in line" })

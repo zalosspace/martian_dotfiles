@@ -1,6 +1,6 @@
 #! /bin/sh
 
-# bash ~/change_to_dvorak.sh
+bash ~/change_to_dvorak.sh
 
 pgrep -x sxhkd > /dev/null || sxhkd -m -1 &
 
@@ -43,13 +43,13 @@ bspc rule -a feh:feh -o title=feh-rice desktop='^10' state=floating rectangle=24
 # Kitty
 kitty --class initial_term_three &
 kitty --class initial_term_eight &
-kitty --class ttyclock sh -c "tty-clock -c -t; exec zsh" &
-kitty --class cmatrix_init sh -c "cmatrix; exec zsh" &
-kitty --class cava_init sh -c "cava; exec zsh" &
+# kitty --class ttyclock sh -c "tty-clock -c -t; exec zsh" &
+# kitty --class cmatrix_init sh -c "cmatrix; exec zsh" &
+# kitty --class cava_init sh -c "cava; exec zsh" &
 
 # feh
 feh --bg-scale ~/.config/wallpapers/l_lawliet.png &
-feh --zoom fill --scale-down --title "feh-rice" --no-menus --borderless ~/.config/wallpapers/itachi.jpg &
+# feh --zoom fill --scale-down --title "feh-rice" --no-menus --borderless ~/.config/wallpapers/itachi.jpg &
 
 # Friday workspace routing
 bspc rule -a kitty:friday-term desktop='^3'
