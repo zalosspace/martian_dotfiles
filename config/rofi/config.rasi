@@ -4,8 +4,6 @@
 configuration {
 	modi: "window,run,drun";
 	display-drun: "Applications";
-	display-window: "Windows";
-	display-run: "Run";
 	drun-display-format: "{icon} {name}";
 	font: "JetBrainsMono Nerd Font 10";
 	show-icons: true;
@@ -18,7 +16,7 @@ window {
     location:                    center;
     anchor:                      center;
     fullscreen:                  false;
-    width:                       1000px;
+    width:                       600px;
     x-offset:                    0px;
     y-offset:                    0px;
 
@@ -29,22 +27,6 @@ window {
     border-radius:               15px;
     cursor:                      "default";
     background-color:            @on-primary-fixed;
-}
-
-mainbox {
-    enabled:                     true;
-    spacing:                     0px;
-    background-color:            transparent;
-    orientation:                 horizontal;
-    children:                    [ "imagebox", "listbox" ];
-}
-
-imagebox {
-    padding:                     20px;
-    background-color:            transparent;
-    background-image:            url("~/.config/wallpapers/tree.png", height);
-    orientation:                 vertical;
-    children:                    [ "inputbar", "dummy", "mode-switcher" ];
 }
 
 listbox {
@@ -68,6 +50,7 @@ inputbar {
     text-color:			 @on-surface;
     children:                    [ "textbox-prompt-colon", "entry" ];
 }
+
 textbox-prompt-colon {
     enabled:                     true;
     expand:                      false;
@@ -75,6 +58,7 @@ textbox-prompt-colon {
     background-color:            inherit;
     text-color:                  inherit;
 }
+
 entry {
     enabled:                     true;
     background-color:            inherit;
@@ -90,6 +74,7 @@ mode-switcher{
     background-color:            transparent;
     text-color:                  @primary-fixed;
 }
+
 button {
     padding:                     15px;
     border-radius:               10px;
@@ -97,6 +82,7 @@ button {
     text-color:                  inherit;
     cursor:                      pointer;
 }
+
 button selected {
     background-color:            @primary;
     text-color:                  @on-secondary;
@@ -105,7 +91,7 @@ button selected {
 listview {
     enabled:                     true;
     columns:                     1;
-    lines:                       8;
+    lines:                       6;
     cycle:                       true;
     dynamic:                     true;
     scrollbar:                   false;

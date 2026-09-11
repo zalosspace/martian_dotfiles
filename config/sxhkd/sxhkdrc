@@ -2,6 +2,13 @@
 # Hotkeys
 # --------------------------
 
+# Get Definition
+alt + m
+  ~/.config/definition.sh
+
+alt + s
+  flameshot gui
+
 # Audio Control
 XF86AudioRaiseVolume
 	amixer sset Master 5%+	
@@ -39,13 +46,7 @@ alt + q
 
 # Fullscreen Toggle
 alt + f
-    bspc desktop -l next && \
-    if bspc query -T -m | grep -q '"layout":"monocle"'; then \
-        polybar-msg cmd hide; \
-        bspc config top_padding 0; \
-    else \
-        polybar-msg cmd show; \
-    fi
+  bspc node -t '~fullscreen'
 
 # send the newest marked node to the newest preselected node
 # alt + y
@@ -144,7 +145,7 @@ alt + {Left,Down,Up,Right}
 # Power Hotkeys
 # --------------------------
 alt + shift + r
-	systemctl reboot
+	sudo shutdown -r now
 
 alt + F4
-	systemctl poweroff
+	sudo shutdown -h now

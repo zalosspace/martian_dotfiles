@@ -51,31 +51,6 @@ echo "✔ Backup complete."
 echo "Deploying martian dotfiles"
 echo "Installing Packages"
 
-# Ensure yay exists
-if ! command -v yay >/dev/null 2>&1; then
-    echo "Installing yay"
-
-    sudo pacman -Syu --needed --noconfirm base-devel
-
-    TMP_DIR="$(mktemp -d)"
-    git clone https://aur.archlinux.org/yay.git "$TMP_DIR/yay"
-    cd "$TMP_DIR/yay"
-    makepkg -si --noconfirm
-
-    cd "$HOME"
-    rm -rf "$TMP_DIR"
-else
-    echo "yay already installed"
-fi
-
-sudo pacman -Syu --needed - < "$DOTFILES/packages/pacman_packages.txt"
-yay -S --needed - < "$DOTFILES/packages/yay_packages.txt"
-
-# -------------------------
-# XDG directories
-# -------------------------
-xdg-user-dirs-update
-
 # -------------------------
 # ~/.config symlinks
 # -------------------------
@@ -137,10 +112,10 @@ fi
 # -------------------------
 # Keyboard layout
 # -------------------------
-# echo " Setting up keyboard layout"
-# ln -sfn "$DOTFILES/keyboard_layouts/xmodmap_dvorak.config" "$HOME/.Xmodmap"
-# ln -sfn "$DOTFILES/keyboard_layouts/change_to_dvorak.sh" "$HOME/change_to_dvorak.sh"
-# bash "$HOME/change_to_dvorak.sh"
+echo " Setting up keyboard layout"
+ln -sfn "$DOTFILES/keyboard_layouts/xmodmap_dvorak.config" "$HOME/.Xmodmap"
+ln -sfn "$DOTFILES/keyboard_layouts/change_to_dvorak.sh" "$HOME/change_to_dvorak.sh"
+bash "$HOME/change_to_dvorak.sh"
 
 # -------------------------
 # Neovim 
